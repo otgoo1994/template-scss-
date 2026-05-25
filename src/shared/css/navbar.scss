@@ -1,0 +1,43 @@
+@use './utils' as *;
+@use './colors' as *;
+
+.navbar {
+  @include vw-convert-desktop(width, 300px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  outline: $black;
+  transition: width 0.2s ease;
+  visibility: visible;
+  border-right: solid $gray-300;
+  @include vw-convert-desktop(border-width, 1px);
+
+  &.hidden {
+    visibility: collapse;
+    width: 0;
+  }
+
+  &--header {
+    display: flex;
+    @include vw-convert-desktop(height, 80px);
+    width: 100%;
+    justify-content: center;
+    align-items: center;
+  }
+
+  ul {
+    width: 100%;
+    li {
+      display: flex;
+      cursor: pointer;
+      @include vw-convert-desktop(font-size, 16px);
+      @include vw-convert-desktop(padding, 10px);
+      @include vw-convert-desktop(border-radius, 6px);
+      &:hover {
+        background-color: $blue-200;
+        color: $white;
+      }
+    }
+  }
+}

@@ -1,0 +1,66 @@
+@use '../utils' as *;
+@use '../colors' as *;
+
+.table-container {
+  display: flex;
+  flex-direction: column;
+  @include vw-convert-desktop(padding, 20px);
+  align-items: center;
+
+  h3 {
+    @include vw-convert-desktop(font-size, 20px);
+    @include vw-convert-desktop(margin-bottom, 20px);
+    width: 90%;
+  }
+}
+
+.table-container > div {
+  width: 90%;
+}
+
+.table {
+  border: solid $border-gray;
+  @include vw-convert-desktop(border-width, 1px);
+  @include vw-convert-desktop(border-radius, 16px);
+  overflow: hidden;
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    border-spacing: 0;
+    table-layout: fixed;
+    border-style: hidden;
+
+    .table-body {
+      width: 100%;
+    }
+
+    tr {
+      border-bottom: solid #cccccc;
+      @include vw-convert-desktop(border-width, 1px);
+    }
+
+    th,
+    td {
+      text-align: center;
+      @include vw-convert-desktop(padding, 15px 6px);
+      color: #333;
+      letter-spacing: -0.5px;
+    }
+
+    th {
+      background-color: #fcfdfd;
+      @include vw-convert-desktop(font-size, 15px);
+      font-weight: 7004;
+    }
+
+    td {
+      font-weight: 400;
+      line-height: 1;
+      background-color: #ffffff;
+      @include vw-convert-desktop(font-size, 13px);
+      @include vw-convert-desktop(padding, 25px 0);
+      @include vw-convert-desktop(height, 52px);
+    }
+  }
+}

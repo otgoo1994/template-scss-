@@ -1,0 +1,21 @@
+@use './utils' as *;
+@use './colors' as *;
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  background-color: $white;
+  overflow: hidden;
+  @include vw-convert-desktop(height, 80px);
+  @include vw-convert-desktop(gap, 12px);
+  @include vw-convert-desktop(padding-left, 20px);
+
+  svg {
+    @include vw-convert-desktop(width, 25px);
+    @include vw-convert-desktop(height, 25px);
+  }
+}
